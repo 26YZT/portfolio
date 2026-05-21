@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-dim: #0ea5e9;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* ── Header / Nav ── */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .hero .cta {
+            display: inline-flex;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent-dim);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── Sections ── */
+        section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+        }
+
+        section h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* ── About ── */
+        .about-content {
+            display: flex;
+            gap: 48px;
+            align-items: flex-start;
+        }
+
+        .about-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        /* ── Skills ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 16px;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .skill-card .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        /* ── Contact ── */
+        .contact-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+        }
+
+        .contact-item .icon {
+            font-size: 1.2rem;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero .cta {
+                flex-direction: column;
+            }
+
+            nav ul {
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <span class="logo">Portfolio</span>
+        <ul>
+            <li><a href="#about">关于</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>你好，我是 <span class="highlight">你的名字</span></h1>
+        <p class="subtitle">开发者 / 设计师 / 创造者</p>
+        <div class="cta">
+            <a href="#contact" class="btn btn-primary">联系我</a>
+            <a href="#about" class="btn btn-outline">了解更多</a>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>关于我</h2>
+    <div class="about-content">
+        <div class="about-avatar">👋</div>
+        <div class="about-text">
+            <p>我是一名充满热情的开发者，专注于构建优雅、实用的产品体验。喜欢探索新技术，并将其转化为有价值的解决方案。</p>
+            <p>在业余时间，我喜欢参与开源项目、写技术博客，以及不断地学习和成长。</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>技能</h2>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="icon">🖥️</div>
+            HTML / CSS
+        </div>
+        <div class="skill-card">
+            <div class="icon">⚡</div>
+            JavaScript
+        </div>
+        <div class="skill-card">
+            <div class="icon">🐍</div>
+            Python
+        </div>
+        <div class="skill-card">
+            <div class="icon">🗄️</div>
+            SQL
+        </div>
+        <div class="skill-card">
+            <div class="icon">🐳</div>
+            Docker
+        </div>
+        <div class="skill-card">
+            <div class="icon">🔧</div>
+            Git
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>联系我</h2>
+    <div class="contact-list">
+        <a href="mailto:your@email.com" class="contact-item">
+            <span class="icon">📧</span> Email
+        </a>
+        <a href="https://github.com/yourusername" target="_blank" class="contact-item">
+            <span class="icon">💻</span> GitHub
+        </a>
+        <a href="#" class="contact-item">
+            <span class="icon">💬</span> 微信
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 我的个人主页. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
